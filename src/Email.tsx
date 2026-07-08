@@ -1,87 +1,116 @@
-function Email(){
-    return (
-        <div
-        style={{
-                display: "flex",
-                justifyContent: "center",
-                alignItems: "center",
-                height: "90vh"
-            }}
-            >
-        
-        <div
-        style={{
-            width: "450px",
-            height: "400px",
-            padding: "20px",
-            borderRadius:"12px",
-            border: "1px solid lightgray"
-        }}
-        >
-            <p>Work Email</p>
-            {/*creating an input box to display the Email*/}
+import styled from "styled-components";
+
+// Centering everything on the page
+const Container = styled.div`
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 90vh;
+`;
+
+// a card to hold the sign-in form
+const Card = styled.div`
+  width: 450px;
+  height: 400px;
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid lightgray;
+`;
+
+// Label for the first input (work email)
+const Label = styled.p`
+  margin: 0;
+`;
+
+// having a label with a space above it
+const LabelWithMargin = styled.p`
+  margin-top: 20px;
+`;
+
+// Styles all input fields
+const Input = styled.input`
+  width: 400px;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid lightgray;
+`;
+
+// Places the checkbox and "Forgot Password?" on the same line
+const Row = styled.div`
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+`;
+
+// Keeps the checkbox and its text together
+const CheckboxContainer = styled.div`
+  display: flex;
+  align-items: center;
+`;
+
+// Centers the button
+const ButtonContainer = styled.div`
+  display: flex;
+  justify-content: center;
+`;
+
+// Styles the Sign In button
+const SignInButton = styled.button`
+  width: 400px;
+  padding: 10px;
+  margin-top: 20px;
+  border-radius: 12px;
+  background-color: #ff6600;
+  color: white;
+  border: none;
+  cursor: pointer;
+
+  /* Changing the button color when the mouse hovers over it */
+  &:hover {
+    background-color: #e65c00;
+  }
+`;
+
+function Email() {
+  return (
+    <Container>
+      <Card>
+        <Label>Work Email</Label>
+
+        {/* Input for the user's work email */}
+        <Input
+          type="email"
+          placeholder="name@company.com"
+        />
+
+        <LabelWithMargin>Password</LabelWithMargin>
+
+        {/* Input for the user's password */}
+        <Input
+          type="password"
+          placeholder="Enter your password"
+        />
+
+        <Row>
+          <CheckboxContainer>
             <input
-            type="email"
-            placeholder="name@company.com"
-            style={{
-                width: "400px",
-                padding: "10px",
-                borderRadius: "8px",
-                border: "1px solid lightgray"
-            }}
-            />
-            <p style={{marginTop: "20px"}}>Password</p>
-            <input
-            type="password"
-            /*will change this after I get assets*/
-            placeholder="Enter your password"
-            style={{
-                width: "400px",
-                padding: "10px",
-                borderRadius: "8px",
-                border: "1px solid lightgray"
-            }}
-            />
-            
-            <div
-            style={{
-                display: "flex",
-                justifyContent: "space-between",
-                marginTop: "20px"
-            }}
-            >
-            <div>
-            <input
-            type="checkbox"
-            style={{ marginRight: "8px" }}
+              type="checkbox"
+              style={{ marginRight: "8px" }}
             />
             Remember me
-            </div>
-            <p>Forgot Password?</p>
-            </div>
+          </CheckboxContainer>
 
-            <div
-            style={{
-                display: "flex",
-                justifyContent: "center"
-            }}
-            >
-            <button
-                style={{
-                    width: "400px",
-                    padding: "10px",
-                    marginTop: "20px",
-                    borderRadius: "12px",
-                    backgroundColor: "#FF6600",
-                    color: "white"
+          <p>Forgot Password?</p>
+        </Row>
 
-                }}
-                >
-                Sign In
-            </button>
-            </div>
-        </div>
-        </div>
-    );
+        <ButtonContainer>
+          <SignInButton>
+            Sign In
+          </SignInButton>
+        </ButtonContainer>
+      </Card>
+    </Container>
+  );
 }
+
 export default Email;
