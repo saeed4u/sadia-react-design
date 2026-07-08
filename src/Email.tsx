@@ -82,6 +82,31 @@ const [password, setPassword] = useState("");
 // Keeping track of whether the Remember me checkbox is checked
 const [rememberMe, setRememberMe] = useState(false);
 
+// this field runs when the user clicks the Sign In button
+// It checks that all the required fields have valid input before the user can proceed
+  const handleSignIn = () => {
+
+    // Check that both the email and password fields are filled in
+    if (!email || !password) {
+      alert("Please fill in all fields.");
+      return;
+    }
+
+    // Check that the email contains an '@' symbol
+    if (!email.includes("@")) {
+      alert("Please enter a valid email address.");
+      return;
+    }
+
+    // Check that the password is at least 8 characters long
+    if (password.length < 8) {
+      alert("Password must be at least 8 characters.");
+      return;
+    }
+
+    // If all the fields are valid, then sign in would be successful
+    alert("Sign in successful!");
+  };
   return (
     <Container>
       <Card>
@@ -91,6 +116,8 @@ const [rememberMe, setRememberMe] = useState(false);
         <Input
           type="email"
           placeholder="name@company.com"
+          value={email}
+          onChange={(event) => setEmail(event.target.value)}
         />
 
         <LabelWithMargin>Password</LabelWithMargin>
@@ -99,12 +126,15 @@ const [rememberMe, setRememberMe] = useState(false);
         <Input
           type="password"
           placeholder="Enter your password"
+          value={password}
+          onChange={(event) => setPassword(event.target.value)}
         />
-
         <Row>
           <CheckboxContainer>
             <input
               type="checkbox"
+              checked={rememberMe}
+              onChange={(event) => setRememberMe(event.target.checked)}
               style={{ marginRight: "8px" }}
             />
             Remember me
@@ -114,7 +144,7 @@ const [rememberMe, setRememberMe] = useState(false);
         </Row>
 
         <ButtonContainer>
-          <SignInButton>
+          <SignInButton onClick={handleSignIn}>
             Sign In
           </SignInButton>
         </ButtonContainer>
