@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { useState } from "react";
 
 // Centering everything on the page
 const Container = styled.div`
@@ -72,6 +73,15 @@ const SignInButton = styled.button`
 `;
 
 function Email() {
+    // Storing the email entered
+const [email, setEmail] = useState("");
+
+// Storing the password entered by the user
+const [password, setPassword] = useState("");
+
+// Keeping track of whether the Remember me checkbox is checked
+const [rememberMe, setRememberMe] = useState(false);
+
   return (
     <Container>
       <Card>
